@@ -6,7 +6,7 @@
   <img src="src/renderer/assets/logo.png" alt="AnantaAI Harness logo" width="120">
 </p>
 
-AnantaAI Harness is a local-first desktop AI chat app built with Electron and powered by [Ollama](https://ollama.com). No internet and no API key needed — all conversations are stored on your device.
+AnantaAI Harness is a local-first desktop AI chat app built with Electron and powered by [Ollama](https://ollama.com). No internet and no API key needed. All conversations are stored on your device.
 
 ## Features
 

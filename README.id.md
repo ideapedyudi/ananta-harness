@@ -6,7 +6,7 @@
   <img src="src/renderer/assets/logo.png" alt="Logo AnantaAI Harness" width="120">
 </p>
 
-AnantaAI Harness adalah aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key — semua percakapan tersimpan di perangkatmu.
+AnantaAI Harness adalah aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key. Semua percakapan tersimpan di perangkatmu.
 
 ## Fitur
 

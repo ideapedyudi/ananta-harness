@@ -7,8 +7,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win"
+    "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.renderer.json",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win"
   },
   "build": {
     "appId": "com.ideapedcode.anantaai-harness",
@@ -26,7 +27,9 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "electron": "^45.8.2",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2"
   }
 }

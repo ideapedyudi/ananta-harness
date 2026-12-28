@@ -74,7 +74,7 @@ anantaai-chat/
     │       └── gpu.js        # Baca statistik GPU (nvidia-smi / WMI Windows)
     ├── preload/
     │   └── index.js          # Bridge aman: window.anantaai.ollama & window.anantaai.gpu
-    └── renderer/             # UI — HTML, CSS, JavaScript modules (tanpa build step)
+    └── renderer/             # UI — modul TypeScript yang dikompilasi di tempat ke JavaScript
         ├── index.html
         ├── assets/
         │   └── logo.png      # Logo aplikasi
@@ -82,7 +82,7 @@ anantaai-chat/
         │   ├── tokens.css  base.css  layout.css  sidebar.css
         │   ├── chat.css    composer.css  modal.css  responsive.css
         └── scripts/
-            ├── main.js       # Entry point renderer
+            ├── main.ts       # Entry point renderer
             ├── config.js     # Pengaturan UI: model default, bahasa, interval
             ├── icons.js      # Kumpulan ikon SVG
             ├── i18n/         # Sistem bahasa dan kamus id.js + en.js

@@ -9,12 +9,15 @@ AnantaAI Harness adalah aplikasi desktop chat AI lokal: Electron shell + rendere
 ## Perintah
 
 ```powershell
-npm install     # pasang dependensi (devDependencies saja: electron, electron-builder)
-npm start       # jalankan aplikasi (electron .)
-npm run dist    # build installer Windows (NSIS) ke folder dist/
+npm install     # pasang dependensi (devDependencies: electron, electron-builder, typescript, @types/node)
+npm run build   # kompilasi TypeScript ke JavaScript di tempat (tsc, dua project)
+npm start       # build dulu, lalu jalankan aplikasi (electron .)
+npm run dist    # build dulu, lalu build installer Windows (NSIS) ke folder dist/
 ```
 
-- Tidak ada test suite, linter, formatter, atau build step. File di `src/` dikirim apa adanya (`build.files: src/**/*`).
+- Semua kode aplikasi adalah TypeScript (`.ts`). `tsc` menghasilkan file `.js` di sebelah sumbernya; file hasil kompilasi itu diabaikan git (`src/**/*.js` di `.gitignore`) dan dibuat ulang oleh `npm run build`. Jangan edit file `.js` hasil kompilasi — edit file `.ts` sumbernya.
+- Konfigurasi compiler: `tsconfig.main.json` (main process + preload, CommonJS), `tsconfig.renderer.json` (renderer, ES modules), dan `tsconfig.json` sebagai solution references untuk editor. Tipe bersama antara proses ada di `src/shared/api.types.d.ts`.
+- Tidak ada test suite, linter, atau formatter. File di `src/` dikirim apa adanya ke installer (`build.files: src/**/*`), termasuk sumber `.ts` dan hasil `.js`.
 - Verifikasi perubahan minimal:
   - `node --check <file.js>` untuk setiap file JS yang diubah.
   - Jalankan `npm start` dan cek tidak ada error di console renderer.
@@ -34,19 +37,19 @@ Tiga lapisan, jangan dicampur:
    - `services/gpu.js` — statistik GPU: coba `nvidia-smi` dulu (hasil "tidak ada" di-cache), fallback counter WMI Windows. Field yang tidak tersedia boleh `null` (UI menampilkan `N/A`).
    - `ipc/` — handler tipis di atas services.
 
-2. **`src/preload/index.js`** (bridge)
+2. **`src/preload/index.ts`** (bridge)
    - Mengekspos `window.anantaai.ollama` (`listModels`, `chat`, `abort`) dan `window.anantaai.gpu` (`stats`) lewat `contextBridge`.
    - Streaming chat dari main process ke renderer lewat event `ollama:event` dengan `requestId`; preload mengubahnya menjadi Promise yang resolve `done`/`aborted` atau reject saat error.
    - Renderer tidak boleh memakai `require`, `ipcRenderer`, atau Node API secara langsung. Tambah fitur baru selalu lewat pola ini: service main → handler IPC → preload → service renderer.
 
 3. **`src/renderer/`** (UI, ES modules — `<script type="module">`)
-   - `scripts/main.js` — entry point; semua `init*()` dipanggil dari sini.
-   - `scripts/config.js` — konstanta UI: `DEFAULT_MODEL` (`qwen3:1.7b`), `DEFAULT_LOCALE` (`id`), interval refresh model (15 dtk) dan polling GPU (2 dtk), `CHAT_OPTIONS`, `STORAGE_KEYS`.
+   - `scripts/main.ts` — entry point; semua `init*()` dipanggil dari sini.
+   - `scripts/config.ts` — konstanta UI: `DEFAULT_MODEL` (`qwen3:1.7b`), `DEFAULT_LOCALE` (`id`), interval refresh model (15 dtk) dan polling GPU (2 dtk), `CHAT_OPTIONS`, `STORAGE_KEYS`.
    - `scripts/chat/conversations.js` — logika percakapan: kirim/stop streaming, buka/hapus percakapan, penyimpanan.
    - `scripts/state/` — `store.js` (state percakapan) dan `gpu.js` (state + riwayat GPU, maks. 60 sampel).
    - `scripts/services/` — `ollama.js` + `gpu.js` (wrapper tipis atas bridge), `storage.js` (localStorage).
    - `scripts/ui/` — satu file per komponen tampilan (sidebar, topbar, composer, modal, dst.). UI baru ditaruh di sini dan diinisialisasi dari `main.js`.
-   - `scripts/lib/` — utilitas murni: `markdown.js`, `html.js` (escaping), `highlight.js` (pewarnaan sintaks blok kode).
+   - `scripts/lib/` — utilitas murni: `markdown.ts`, `html.ts` (escaping), `highlight.ts` (pewarnaan sintaks blok kode).
    - `index.html` — struktur statis saja. Dilarang script/style inline (CSP hanya mengizinkan `'self'`).
    - `styles/` — satu file per area; variabel tema di `tokens.css`, tema gelap lewat `[data-theme="dark"]`. Warna, radius, dan shadow baru harus memakai variabel yang ada bila memungkinkan.
 
@@ -71,7 +74,7 @@ Tiga lapisan, jangan dicampur:
 
 ### Pemilih model
 
-- Model yang dipilih dikelola `scripts/ui/model-picker.js`: pakai `getCurrentModel()` untuk membaca dan `setModelList(names)` untuk memperbarui daftar dari hasil `/api/tags`. Jangan mengembalikan `<select id="modelSelect">` lama.
+- Model yang dipilih dikelola `scripts/ui/model-picker.ts`: pakai `getCurrentModel()` untuk membaca dan `setModelList(names)` untuk memperbarui daftar dari hasil `/api/tags`. Jangan mengembalikan `<select id="modelSelect">` lama.
 - Jika daftar kosong atau model saat ini hilang, fallback ke `DEFAULT_MODEL`.
 
 ### Penyimpanan
@@ -102,7 +105,7 @@ Tiga lapisan, jangan dicampur:
 
 ## Sebelum menyelesaikan perubahan
 
-1. `node --check` semua file JS yang diubah (main/preload adalah CommonJS, renderer adalah ES module — keduanya lolos `node --check`).
+1. Jalankan `npm run build` dan pastikan tidak ada error TypeScript.
 2. Jalankan aplikasi dan pastikan: tidak ada error console, daftar model terisi, dan (bila Ollama berjalan) satu pesan berhasil streaming sampai selesai.
 3. Bila menyentuh i18n, ganti bahasa ID → EN → ID dan pastikan tidak ada teks yang tertinggal dalam bahasa sebelumnya.
 4. Bila menyentuh popup/modal, pastikan popup tetap bisa ditutup lewat tombol ×, klik di luar popup, dan `Esc`.

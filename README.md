@@ -74,7 +74,7 @@ anantaai-chat/
     │       └── gpu.js        # GPU stats reader (nvidia-smi / Windows WMI)
     ├── preload/
     │   └── index.js          # Safe bridge: window.anantaai.ollama & window.anantaai.gpu
-    └── renderer/             # UI — plain HTML, CSS, JavaScript modules (no build step)
+    └── renderer/             # UI — TypeScript modules compiled in place to JavaScript
         ├── index.html
         ├── assets/
         │   └── logo.png      # App logo
@@ -82,7 +82,7 @@ anantaai-chat/
         │   ├── tokens.css  base.css  layout.css  sidebar.css
         │   ├── chat.css    composer.css  modal.css  responsive.css
         └── scripts/
-            ├── main.js       # Renderer entry point
+            ├── main.ts       # Renderer entry point
             ├── config.js     # UI settings: default model, language, intervals
             ├── icons.js      # SVG icon collection
             ├── i18n/         # Language system and id.js + en.js dictionaries

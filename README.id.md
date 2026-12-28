@@ -8,6 +8,10 @@
 
 AnantaAI Harness adalah aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key. Semua percakapan tersimpan di perangkatmu.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="Layar chat AnantaAI Harness" width="900">
+</p>
+
 ## Fitur
 
 - Chat dengan model Ollama lokal, jawaban tampil secara streaming

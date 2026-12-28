@@ -1,0 +1,65 @@
+# Rilis Windows: push tag v* (mis. v1.0.0) -> build .exe (NSIS) -> buat GitHub Release.
+# Jalankan manual dari tab Actions untuk sekadar build & unduh artifact (tanpa release).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    name: Build & publish Windows installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile TypeScript
+        run: npm run build
+
+      - name: Build Windows installer (.exe)
+        run: npx electron-builder --win --x64 --publish never
+        env:
+          # Installer tidak ditandatangani (unsigned); jangan cari sertifikat signing.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: List build output
+        shell: bash
+        run: ls -lh dist/*.exe
+
+      - name: Upload installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          fail_on_unmatched_files: true
+          body: |
+            ## AnantaAI Harness ${{ github.ref_name }}
+
+            Installer Windows (NSIS, x64): unduh file `.exe` di bawah, lalu jalankan untuk memasang aplikasi.
+
+            > Installer ini belum ditandatangani (unsigned), jadi Windows SmartScreen mungkin menampilkan peringatan. Klik **More info → Run anyway** untuk melanjutkan.
+
+            Catatan: Ollama tidak termasuk dalam installer ini. Jalankan Ollama sendiri (`ollama serve`) dan unduh model, mis. `ollama pull qwen3:1.7b`.
+
+      - name: Upload installer as workflow artifact
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/*.exe
+          if-no-files-found: error

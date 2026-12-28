@@ -21,7 +21,6 @@ export const els = {
   gpuChip: $("gpuChip"),
   gpuName: $("gpuName"),
   gpuUtil: $("gpuUtil"),
-  statusDot: $("statusDot"),
   statusText: $("statusText"),
   chatScroll: $("chatScroll"),
   scrollBottomBtn: $("scrollBottomBtn"),

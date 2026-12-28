@@ -6,7 +6,6 @@ import { setModelList } from "./model-picker.js";
 let status = { kind: "", key: "status.checking" };
 
 function renderStatus() {
-  els.statusDot.className = "dot " + status.kind;
   els.statusText.textContent = t(status.key);
 }
 

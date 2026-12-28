@@ -37,6 +37,3 @@ button, select, textarea { font-family: inherit; }
 .theme-icon svg { width: 17px; height: 17px; }
 
 .status { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: 0 0 8px; }
-.dot.ok { background: var(--ok); }
-.dot.err { background: var(--err); }

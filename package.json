@@ -1,0 +1,32 @@
+{
+  "name": "anantaai-harness",
+  "productName": "AnantaAI Harness",
+  "version": "1.0.0",
+  "description": "AnantaAI Harness — aplikasi chat AI lokal berbasis Ollama",
+  "main": "src/main/index.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.ideapedcode.anantaai-harness",
+    "productName": "AnantaAI Harness",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

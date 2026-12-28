@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>AnantaAI Harness</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/sidebar.css">
+  <link rel="stylesheet" href="styles/chat.css">
+  <link rel="stylesheet" href="styles/composer.css">
+  <link rel="stylesheet" href="styles/modal.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-logo">
+          <img class="logo" src="assets/logo.png" alt="">
+        </div>
+        <span>AnantaAI Harness</span>
+      </div>
+      <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" data-i18n-title="sidebar.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <button class="new-chat" id="newChatBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span data-i18n="sidebar.newChat">Percakapan baru</span>
+    </button>
+
+    <div class="history" id="historyList"></div>
+
+    <div class="sidebar-bottom">
+      <button class="side-row settings-btn" id="settingsBtn">
+        <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="sidebar.settings">Pengaturan</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn open-sidebar-btn" id="openSidebarBtn" data-i18n-title="sidebar.open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="model-wrap" id="modelWrap">
+        <button class="model-btn" id="modelBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="modelMenu" data-i18n-title="model.pick">
+          <span class="model-name" id="modelName">qwen3:1.7b</span>
+          <svg class="model-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="model-menu" id="modelMenu" role="listbox" hidden>
+          <div class="model-menu-list" id="modelMenuList"></div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <button class="gpu-chip" id="gpuChip" data-i18n-title="gpu.clickHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        <span class="gpu-name" id="gpuName"></span>
+        <span class="gpu-util" id="gpuUtil"></span>
+      </button>
+      <div class="status" data-i18n-title="status.title">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText"></span>
+      </div>
+    </header>
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="chat-inner" id="chatInner"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <button class="scroll-bottom-btn" id="scrollBottomBtn" type="button" data-i18n-title="chat.scrollBottom" aria-label="Ke pesan terakhir" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="composer">
+        <textarea id="input" rows="1" data-i18n-placeholder="composer.placeholder"></textarea>
+        <button class="send-btn" id="sendBtn" data-i18n-title="composer.send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+      <div class="foot-note" data-i18n="foot.note">AnantaAI Harness bisa membuat kesalahan. Periksa kembali informasi penting.</div>
+    </div>
+  </main>
+</div>
+
+<!-- Popup pengaturan -->
+<div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal modal-narrow">
+    <div class="modal-head">
+      <h2 id="settingsTitle" data-i18n="settings.title">Pengaturan</h2>
+      <button class="icon-btn" data-close data-i18n-title="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <div>
+          <div class="setting-title" data-i18n="sidebar.thinking">Mode berpikir</div>
+          <div class="setting-hint" data-i18n="sidebar.thinkingHint">Aktifkan mode berpikir Qwen3 (lebih pintar, lebih lambat)</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="thinkToggle">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-title" data-i18n="sidebar.language">Bahasa</div>
+        <select class="lang-select" id="langSelect" data-i18n-title="sidebar.languageHint">
+          <option value="id">Bahasa Indonesia</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div class="setting-title" data-i18n="settings.theme">Tema</div>
+        <button class="pill-btn" id="themeBtn" data-i18n-title="sidebar.themeHint">
+          <span class="theme-icon" id="themeIcon"></span>
+          <span id="themeLabel"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup statistik GPU -->
+<div class="modal-overlay" id="gpuModal" role="dialog" aria-modal="true" aria-labelledby="gpuModalName">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <div>
+        <h2 id="gpuModalName"></h2>
+        <div class="modal-sub" data-i18n="gpu.hint">Diperbarui setiap 2 detik · 2 menit terakhir</div>
+      </div>
+      <button class="icon-btn" data-close data-i18n-title="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="gpu-stats">
+        <div class="gpu-stat">
+          <div class="gpu-stat-label" data-i18n="gpu.utilization">Utilisasi</div>
+          <div class="gpu-stat-value" id="gpuStatUtil">N/A</div>
+        </div>
+        <div class="gpu-stat">
+          <div class="gpu-stat-label" data-i18n="gpu.vram">VRAM</div>
+          <div class="gpu-stat-value" id="gpuStatVram">N/A</div>
+        </div>
+        <div class="gpu-stat">
+          <div class="gpu-stat-label" data-i18n="gpu.temperature">Suhu</div>
+          <div class="gpu-stat-value" id="gpuStatTemp">N/A</div>
+        </div>
+        <div class="gpu-stat">
+          <div class="gpu-stat-label" data-i18n="gpu.power">Daya</div>
+          <div class="gpu-stat-value" id="gpuStatPower">N/A</div>
+        </div>
+      </div>
+
+      <div class="chart-card chart-util">
+        <div class="chart-head"><span data-i18n="gpu.utilization">Utilisasi</span><span id="gpuNowUtil">N/A</span></div>
+        <svg class="chart-svg" id="gpuChartUtil"></svg>
+      </div>
+      <div class="chart-card chart-vram">
+        <div class="chart-head"><span data-i18n="gpu.vram">VRAM</span><span id="gpuNowVram">N/A</span></div>
+        <svg class="chart-svg" id="gpuChartVram"></svg>
+      </div>
+      <div class="chart-card chart-temp">
+        <div class="chart-head"><span data-i18n="gpu.temperature">Suhu</span><span id="gpuNowTemp">N/A</span></div>
+        <svg class="chart-svg" id="gpuChartTemp"></svg>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="modal-btn primary" data-close data-i18n="modal.close">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal respons asli Ollama -->
+<div class="modal-overlay" id="rawModal" role="dialog" aria-modal="true" aria-labelledby="rawModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="rawModalTitle" data-i18n="modal.title">Respons asli dari Ollama</h2>
+        <div class="modal-sub" id="rawModalSub">POST /api/chat · JSON</div>
+      </div>
+      <button class="icon-btn" data-close data-i18n-title="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body"><pre id="rawModalPre"></pre></div>
+    <div class="modal-foot">
+      <button class="modal-btn" id="rawModalCopy" data-i18n="modal.copyJson">Salin JSON</button>
+      <button class="modal-btn primary" data-close data-i18n="modal.close">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="scripts/main.js"></script>
+</body>
+</html>

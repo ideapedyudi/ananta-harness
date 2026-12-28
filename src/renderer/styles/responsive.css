@@ -1,0 +1,18 @@
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    transform: translateX(-100%); transition: transform .2s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, .18);
+  }
+  .sidebar.open { transform: none; }
+  .open-sidebar-btn { display: grid; }
+  .close-sidebar-btn { display: grid; }
+  .msg.user .bubble { max-width: 85%; }
+  .empty h1 { font-size: 24px; }
+  .topbar { padding: 0 8px; }
+  .chat-scroll { padding: 0 12px; }
+  .composer-wrap { padding: 6px 10px 10px; }
+  .model-btn { max-width: 150px; }
+  .gpu-chip { max-width: 160px; }
+  .gpu-stats { grid-template-columns: repeat(2, 1fr); }
+}

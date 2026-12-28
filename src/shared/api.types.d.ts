@@ -50,6 +50,26 @@ export interface OllamaEventMessage {
   message?: string;
 }
 
+export type UpdateEventType =
+  | "checking"
+  | "available"
+  | "not-available"
+  | "download-progress"
+  | "downloaded"
+  | "error";
+
+export interface UpdateEventMessage {
+  type: UpdateEventType;
+  version?: string;
+  percent?: number;
+  message?: string;
+}
+
+export interface UpdateCheckInfo {
+  supported: boolean;
+  currentVersion: string;
+}
+
 export interface AnantaAIApi {
   ollama: {
     listModels(): Promise<string[]>;
@@ -62,6 +82,12 @@ export interface AnantaAIApi {
   };
   gpu: {
     stats(): Promise<GpuStats | null>;
+  };
+  update: {
+    check(): Promise<UpdateCheckInfo>;
+    download(): Promise<void>;
+    quitAndInstall(): Promise<void>;
+    onEvent(callback: (event: UpdateEventMessage) => void): () => void;
   };
 }
 

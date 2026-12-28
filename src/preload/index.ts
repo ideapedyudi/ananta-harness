@@ -4,9 +4,11 @@ import type {
   OllamaChatChunk,
   OllamaChatRequestBody,
   OllamaEventMessage,
+  UpdateEventMessage,
 } from "../shared/api.types";
 
 const OLLAMA_EVENT_CHANNEL = "ollama:event";
+const UPDATE_EVENT_CHANNEL = "update:event";
 
 function chat(
   requestId: string,
@@ -35,6 +37,16 @@ function chat(
   });
 }
 
+function onUpdateEvent(callback: (event: UpdateEventMessage) => void): () => void {
+  const listener = (_event: unknown, msg: UpdateEventMessage): void => {
+    callback(msg);
+  };
+  ipcRenderer.on(UPDATE_EVENT_CHANNEL, listener);
+  return () => {
+    ipcRenderer.removeListener(UPDATE_EVENT_CHANNEL, listener);
+  };
+}
+
 const api: AnantaAIApi = {
   ollama: {
     listModels: () => ipcRenderer.invoke("ollama:list-models"),
@@ -43,6 +55,12 @@ const api: AnantaAIApi = {
   },
   gpu: {
     stats: () => ipcRenderer.invoke("gpu:stats"),
+  },
+  update: {
+    check: () => ipcRenderer.invoke("update:check"),
+    download: () => ipcRenderer.invoke("update:download"),
+    quitAndInstall: () => ipcRenderer.invoke("update:quit-and-install"),
+    onEvent: onUpdateEvent,
   },
 };
 

@@ -3,6 +3,7 @@ import { newChat, refreshView, sendMessage, stopGeneration } from "./chat/conver
 import { initLocale, onLocaleChange } from "./i18n/index.js";
 import { startGpuPolling } from "./services/gpu.js";
 import { loadConversations } from "./services/storage.js";
+import { initUpdateService } from "./services/update.js";
 import { state } from "./state/store.js";
 import { initCodeCopy } from "./ui/chat-view.js";
 import { initComposer } from "./ui/composer.js";
@@ -17,6 +18,7 @@ import { initRawModal } from "./ui/raw-modal.js";
 import { closeSidebar, openSidebar } from "./ui/sidebar.js";
 import { initTheme, refreshThemeLabel } from "./ui/theme.js";
 import { initTopbar, refreshModels, refreshStatus } from "./ui/topbar.js";
+import { initUpdateBanner, refreshUpdateUI } from "./ui/update-banner.js";
 
 function init() {
   initLocale();
@@ -25,6 +27,8 @@ function init() {
   initModals();
   initTheme();
   initTopbar();
+  initUpdateService();
+  initUpdateBanner();
   initModelPicker();
   initLanguageSelect();
   initRawModal();
@@ -38,6 +42,7 @@ function init() {
     refreshThemeLabel();
     refreshStatus();
     refreshGpuChip();
+    refreshUpdateUI();
     refreshView();
   });
 

@@ -46,7 +46,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: Ananta Harness ${{ github.ref_name }}
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
           fail_on_unmatched_files: true
           body: |
             ## Ananta Harness ${{ github.ref_name }}

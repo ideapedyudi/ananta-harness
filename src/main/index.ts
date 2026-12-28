@@ -3,6 +3,7 @@ import { createMainWindow } from "./window";
 import { registerAppProtocol, registerAppScheme } from "./protocol";
 import { registerGpuHandlers } from "./ipc/gpu";
 import { registerOllamaHandlers } from "./ipc/ollama";
+import { registerUpdateHandlers } from "./ipc/updater";
 
 registerAppScheme();
 
@@ -10,6 +11,7 @@ app.whenReady().then(() => {
   registerAppProtocol();
   registerOllamaHandlers();
   registerGpuHandlers();
+  registerUpdateHandlers();
   createMainWindow();
 
   app.on("activate", () => {

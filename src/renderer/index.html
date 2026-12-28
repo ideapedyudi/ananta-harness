@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles/chat.css">
   <link rel="stylesheet" href="styles/composer.css">
   <link rel="stylesheet" href="styles/modal.css">
+  <link rel="stylesheet" href="styles/update.css">
   <link rel="stylesheet" href="styles/responsive.css">
 </head>
 <body>
@@ -75,6 +76,15 @@
       </div>
     </header>
 
+    <div class="update-banner" id="updateBanner" hidden>
+      <span class="update-banner-text" id="updateBannerText"></span>
+      <button class="pill-btn" id="updateDownloadBtn" type="button">Unduh</button>
+      <button class="pill-btn update-primary" id="updateInstallBtn" type="button" hidden>Pasang &amp; mulai ulang</button>
+      <button class="icon-btn" id="updateDismissBtn" type="button" data-i18n-title="update.later">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
     <div class="chat-scroll" id="chatScroll">
       <div class="chat-inner" id="chatInner"></div>
     </div>
@@ -127,6 +137,13 @@
           <span class="theme-icon" id="themeIcon"></span>
           <span id="themeLabel"></span>
         </button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-title" data-i18n="update.title">Pembaruan</div>
+          <div class="setting-hint" id="updateStatusText"></div>
+        </div>
+        <button class="pill-btn" id="updateCheckBtn" type="button">Periksa</button>
       </div>
     </div>
   </div>

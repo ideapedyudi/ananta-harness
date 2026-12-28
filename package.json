@@ -1,7 +1,7 @@
 {
   "name": "ananta-harness",
   "productName": "Ananta Harness",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ananta Harness — aplikasi chat AI lokal berbasis Ollama",
   "main": "src/main/index.js",
   "private": true,
@@ -14,8 +14,16 @@
   "build": {
     "appId": "com.ideapedcode.anantaai-harness",
     "productName": "Ananta Harness",
+    "artifactName": "Ananta-Harness-${version}-setup.${ext}",
     "compression": "maximum",
     "afterPack": "build/after-pack.js",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ideapedyudi",
+        "repo": "ananta-harness"
+      }
+    ],
     "directories": {
       "output": "dist"
     },
@@ -33,5 +41,8 @@
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

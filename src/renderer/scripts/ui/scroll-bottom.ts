@@ -29,8 +29,8 @@ export function initScrollButton() {
 
   els.chatScroll.addEventListener("scroll", update, { passive: true });
 
-  // ResizeObserver ikut menangkap perubahan saat pesan baru masuk
-  // (terutama saat streaming) yang menambah jarak dari bawah tanpa scroll.
+  // ResizeObserver also catches changes when new messages arrive
+  // (especially while streaming), which grow the distance from the bottom without scrolling.
   const observer = new ResizeObserver(update);
   observer.observe(els.chatInner);
   observer.observe(els.chatScroll);

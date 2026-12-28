@@ -40,7 +40,7 @@ export const id = {
 
   "chat.scrollBottom": "Ke pesan terakhir",
 
-  "foot.note": "AnantaAI Harness bisa membuat kesalahan. Periksa kembali informasi penting.",
+  "foot.note": "Ananta Harness bisa membuat kesalahan. Periksa kembali informasi penting.",
 
   "empty.title": "Ada yang bisa saya bantu?",
   "empty.desc": "Tanyakan apa saja, dari ide dan tulisan sampai pemrograman. Percakapanmu tersimpan di perangkat ini.",
@@ -51,7 +51,7 @@ export const id = {
     "Apa perbedaan RAM dan SSD?",
   ],
   "systemPrompt":
-    "Kamu adalah AnantaAI Harness, asisten AI yang membantu, ramah, dan akurat. " +
+    "Kamu adalah Ananta Harness, asisten AI yang membantu, ramah, dan akurat. " +
     "Jawab dengan jelas dan ringkas dalam bahasa yang sama dengan pertanyaan pengguna.",
 
   "msg.thinking": "Proses berpikir",

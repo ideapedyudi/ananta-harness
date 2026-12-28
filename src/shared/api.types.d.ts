@@ -1,5 +1,5 @@
-// Tipe bersama antara main process, preload, dan renderer.
-// File deklarasi (.d.ts) ini tidak menghasilkan JavaScript saat kompilasi.
+// Types shared between the main process, preload, and renderer.
+// This declaration file (.d.ts) emits no JavaScript when compiled.
 
 export interface GpuStats {
   name: string;

@@ -1,6 +1,6 @@
 import * as path from "node:path";
 
-export const APP_NAME = "AnantaAI Harness";
+export const APP_NAME = "Ananta Harness";
 export const APP_SCHEME = "app";
 export const APP_ORIGIN = `${APP_SCHEME}://renderer`;
 export const APP_URL = `${APP_ORIGIN}/index.html`;

@@ -4,7 +4,7 @@ Panduan untuk agen dan pengembang yang bekerja di repo ini. Baca file ini sebelu
 
 ## Ringkasan project
 
-AnantaAI Harness adalah aplikasi desktop chat AI lokal: Electron shell + renderer HTML/CSS/JS murni (tanpa framework, tanpa bundler) yang terhubung ke server Ollama di `http://localhost:11434`. Entry point Electron adalah `src/main/index.js` (lihat `package.json` → `main`).
+Ananta Harness adalah aplikasi desktop chat AI lokal: Electron shell + renderer HTML/CSS/JS murni (tanpa framework, tanpa bundler) yang terhubung ke server Ollama di `http://localhost:11434`. Entry point Electron adalah `src/main/index.js` (lihat `package.json` → `main`).
 
 ## Perintah
 
@@ -90,7 +90,8 @@ Tiga lapisan, jangan dicampur:
 
 ### Gaya kode
 
-- Ikuti gaya file di sekitarnya: 2 spasi indentasi, titik koma, komentar singkat berbahasa Indonesia, identifier bahasa Inggris.
+- Ikuti gaya file di sekitarnya: 2 spasi indentasi, titik koma, komentar singkat berbahasa Inggris, identifier bahasa Inggris.
+- Semua komentar kode (JS/TS, CSS, HTML, YAML) wajib berbahasa Inggris; jangan menambah komentar berbahasa Indonesia. Aturan ini hanya berlaku untuk komentar — teks yang terlihat pengguna tetap lewat i18n (`locales/id.js` + `locales/en.js`).
 - File kecil dengan satu tanggung jawab. Jangan menggemukkan `main.js` renderer dengan logika; taruh di modulnya masing-masing (`ui/`, `chat/`, `services/`, `state/`, `lib/`).
 - Konstanta bersama selalu di file `config.js` (main atau renderer), bukan nilai ajaib yang tersebar.
 

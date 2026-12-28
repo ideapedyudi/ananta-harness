@@ -1,15 +1,15 @@
-# AnantaAI Harness
+# Ananta Harness
 
 [English](README.md) | **Bahasa Indonesia**
 
 <p align="center">
-  <img src="src/renderer/assets/logo.png" alt="Logo AnantaAI Harness" width="120">
+  <img src="src/renderer/assets/logo.png" alt="Logo Ananta Harness" width="120">
 </p>
 
-AnantaAI Harness adalah aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key. Semua percakapan tersimpan di perangkatmu.
+Ananta Harness adalah aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key. Semua percakapan tersimpan di perangkatmu.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Layar chat AnantaAI Harness" width="900">
+  <img src="assets/screenshot.png" alt="Layar chat Ananta Harness" width="900">
 </p>
 
 ## Fitur
@@ -55,7 +55,7 @@ Hasil installer (NSIS) ada di folder `dist/`.
 ## Struktur project
 
 ```
-anantaai-chat/
+ananta-harness/
 ├── package.json              # Konfigurasi app dan build (electron-builder)
 ├── build/
 │   ├── icon.ico              # Icon aplikasi untuk installer Windows

@@ -1,15 +1,15 @@
-# AnantaAI Harness
+# Ananta Harness
 
 **English** | [Bahasa Indonesia](README.id.md)
 
 <p align="center">
-  <img src="src/renderer/assets/logo.png" alt="AnantaAI Harness logo" width="120">
+  <img src="src/renderer/assets/logo.png" alt="Ananta Harness logo" width="120">
 </p>
 
-AnantaAI Harness is a local-first desktop AI chat app built with Electron and powered by [Ollama](https://ollama.com). No internet and no API key needed. All conversations are stored on your device.
+Ananta Harness is a local-first desktop AI chat app built with Electron and powered by [Ollama](https://ollama.com). No internet and no API key needed. All conversations are stored on your device.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="AnantaAI Harness chat screen" width="900">
+  <img src="assets/screenshot.png" alt="Ananta Harness chat screen" width="900">
 </p>
 
 ## Features
@@ -55,7 +55,7 @@ The NSIS installer is written to the `dist/` folder.
 ## Project structure
 
 ```
-anantaai-chat/
+ananta-harness/
 ├── package.json              # App and build configuration (electron-builder)
 ├── build/
 │   ├── icon.ico              # App icon for the Windows installer

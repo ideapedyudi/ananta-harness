@@ -1,6 +1,6 @@
 import type { OllamaChatChunk, OllamaChatRequestBody } from "../../../shared/api.types.js";
 
-// Satu-satunya tempat renderer bicara dengan Ollama, lewat bridge preload.
+// The only place the renderer talks to Ollama, via the preload bridge.
 const api = () => window.anantaai.ollama;
 
 export const listModels = (): Promise<string[]> => api().listModels();

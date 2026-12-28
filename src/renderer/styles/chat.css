@@ -5,7 +5,7 @@
   display: flex; flex-direction: column; gap: 24px;
 }
 
-/* ---------- Layar kosong ---------- */
+/* ---------- Empty state ---------- */
 .empty {
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; text-align: center;
@@ -25,7 +25,7 @@
 }
 .chip:hover { background: var(--hover); border-color: var(--composer-focus); }
 
-/* ---------- Pesan ---------- */
+/* ---------- Messages ---------- */
 .msg { display: flex; gap: 14px; }
 .msg.user { justify-content: flex-end; }
 .msg.user .bubble {
@@ -83,7 +83,7 @@
   font-size: 13px; line-height: 1.55;
 }
 
-/* Pewarnaan sintaks (scripts/lib/highlight.js) */
+/* Syntax highlighting (scripts/lib/highlight.ts) */
 .code-block .tok-kw { color: #c586c0; }
 .code-block .tok-str { color: #ce9178; }
 .code-block .tok-num { color: #b5cea8; }
@@ -95,7 +95,7 @@
 .code-block .tok-prop { color: #9cdcfe; }
 .code-block .tok-tag { color: #569cd6; }
 
-/* ---------- Proses berpikir ---------- */
+/* ---------- Thinking process ---------- */
 details.think {
   margin-bottom: 12px; background: var(--think-bg);
   border-radius: 12px; font-size: 13.5px; color: var(--muted);
@@ -112,7 +112,7 @@ details.think .think-body {
   border-top: 1px solid var(--border);
 }
 
-/* ---------- Meta & aksi ---------- */
+/* ---------- Meta & actions ---------- */
 .meta {
   display: flex; align-items: center; gap: 8px;
   margin-top: 8px; font-size: 12px; color: var(--muted);
@@ -140,7 +140,7 @@ details.think .think-body {
 }
 .meta-info:hover .json-tag { border-color: var(--composer-focus); color: var(--text); }
 
-/* ---------- Indikator & error ---------- */
+/* ---------- Indicator & error ---------- */
 .typing { display: inline-flex; gap: 4px; padding: 6px 0; }
 .typing span {
   width: 6px; height: 6px; border-radius: 50%; background: var(--muted);

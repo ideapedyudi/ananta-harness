@@ -1,8 +1,8 @@
 {
-  "name": "anantaai-harness",
-  "productName": "AnantaAI Harness",
+  "name": "ananta-harness",
+  "productName": "Ananta Harness",
   "version": "1.0.0",
-  "description": "AnantaAI Harness — aplikasi chat AI lokal berbasis Ollama",
+  "description": "Ananta Harness — aplikasi chat AI lokal berbasis Ollama",
   "main": "src/main/index.js",
   "private": true,
   "license": "UNLICENSED",
@@ -13,7 +13,7 @@
   },
   "build": {
     "appId": "com.ideapedcode.anantaai-harness",
-    "productName": "AnantaAI Harness",
+    "productName": "Ananta Harness",
     "directories": {
       "output": "dist"
     },

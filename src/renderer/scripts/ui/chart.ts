@@ -17,7 +17,7 @@ export function renderChart(
     return [(offset + i) * step, HEIGHT - (clamped / max) * HEIGHT];
   });
 
-  // Pisahkan jadi segmen supaya sampel kosong (null) tampil sebagai celah
+  // Split into segments so null samples show up as gaps
   const runs: Point[][] = [];
   let run: Point[] = [];
   for (const p of points) {

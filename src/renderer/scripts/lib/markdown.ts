@@ -14,8 +14,8 @@ export function renderMarkdown(src: string): string {
   const blocks: string[] = [];
   let text = src.replace(/\r\n/g, "\n");
 
-  // Blok kode dipisah dulu dari teks mentah, lalu diwarnai sintaksnya.
-  // Sisa teks di-escape belakangan, jadi placeholder ini tidak ikut berubah.
+  // Code blocks are split out of the raw text first, then syntax-highlighted.
+  // The remaining text is escaped afterwards, so these placeholders stay untouched.
   text = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (_: string, lang: string, code: string) => {
     const i = blocks.length;
     const cleanCode = code.replace(/\n$/, "");
@@ -73,7 +73,7 @@ export function renderMarkdown(src: string): string {
       continue;
     }
 
-    // Baris lanjutan (indentasi) dari item list sebelumnya
+    // Continuation line (indented) belonging to the previous list item
     if (list && /^\s+/.test(raw)) {
       list.items[list.items.length - 1] += " " + trimmed;
       continue;

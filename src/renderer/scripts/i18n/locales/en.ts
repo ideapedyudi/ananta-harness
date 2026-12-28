@@ -40,7 +40,7 @@ export const en = {
 
   "chat.scrollBottom": "Jump to latest message",
 
-  "foot.note": "AnantaAI Harness can make mistakes. Double-check important information.",
+  "foot.note": "Ananta Harness can make mistakes. Double-check important information.",
 
   "empty.title": "How can I help you today?",
   "empty.desc": "Ask anything, from ideas and writing to programming. Your conversations are saved on this device.",
@@ -51,7 +51,7 @@ export const en = {
     "What is the difference between RAM and SSD?",
   ],
   "systemPrompt":
-    "You are AnantaAI Harness, a helpful, friendly and accurate AI assistant. " +
+    "You are Ananta Harness, a helpful, friendly and accurate AI assistant. " +
     "Answer clearly and concisely in the same language as the user's question.",
 
   "msg.thinking": "Thinking process",

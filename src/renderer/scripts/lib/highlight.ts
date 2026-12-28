@@ -1,5 +1,5 @@
-// Pewarnaan sintaks ringan untuk blok kode.
-// Tokenizer satu lintasan berbasis regex; kelas CSS-nya (.tok-*) diatur di styles/chat.css.
+// Lightweight syntax highlighting for code blocks.
+// Single-pass regex-based tokenizer; its CSS classes (.tok-*) are defined in styles/chat.css.
 
 const ESCAPES: Record<string, string> = {
   "&": "&amp;",

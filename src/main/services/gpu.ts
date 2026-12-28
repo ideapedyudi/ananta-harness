@@ -4,7 +4,7 @@ import type { GpuStats } from "../../shared/api.types";
 const MIB = 1024 * 1024;
 const NVIDIA_FIELDS = "name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw";
 
-// Memakai kelas WMI (namanya tidak ikut bahasa Windows, beda dengan Get-Counter)
+// Uses WMI classes (their names do not depend on the Windows display language, unlike Get-Counter)
 const WINDOWS_SCRIPT = `
 $ErrorActionPreference = 'SilentlyContinue'
 $controllers = @(Get-CimInstance Win32_VideoController | ForEach-Object { [pscustomobject]@{ name = $_.Name; ram = $_.AdapterRAM } })

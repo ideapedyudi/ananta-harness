@@ -14,6 +14,8 @@
   "build": {
     "appId": "com.ideapedcode.anantaai-harness",
     "productName": "Ananta Harness",
+    "compression": "maximum",
+    "afterPack": "build/after-pack.js",
     "directories": {
       "output": "dist"
     },

@@ -1,119 +1,123 @@
 # AnantaAI Harness
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 <p align="center">
-  <img src="src/renderer/assets/logo.png" alt="Logo AnantaAI Harness" width="120">
+  <img src="src/renderer/assets/logo.png" alt="AnantaAI Harness logo" width="120">
 </p>
 
-Aplikasi desktop chat AI yang berjalan sepenuhnya lokal lewat [Ollama](https://ollama.com), dibangun dengan Electron. Tanpa internet dan tanpa API key — semua percakapan tersimpan di perangkatmu.
+AnantaAI Harness is a local-first desktop AI chat app built with Electron and powered by [Ollama](https://ollama.com). No internet and no API key needed — all conversations are stored on your device.
 
-## Fitur
+## Features
 
-- Chat dengan model Ollama lokal, jawaban tampil secara streaming
-- Pilihan model dari yang terpasang di Ollama (diperbarui otomatis tiap 15 detik)
-- Mode berpikir (thinking) untuk model yang mendukung, mis. Qwen3
-- Riwayat percakapan tersimpan lokal, bisa dibuka dan dihapus
-- Pilihan bahasa antarmuka: Bahasa Indonesia (default) dan English
-- Tema terang dan gelap
-- Statistik GPU: nama GPU yang dipakai, utilisasi, VRAM, suhu, dan daya, lengkap dengan grafik 2 menit terakhir
-- Lihat respons asli Ollama (JSON) dari setiap jawaban
+- Chat with local Ollama models, with streamed responses
+- Model picker populated from your installed Ollama models (auto-refreshed every 15 seconds)
+- Syntax-highlighted code blocks with a copy button
+- Thinking mode for supported models, e.g. Qwen3
+- Local conversation history you can reopen and delete
+- A scroll-to-bottom button appears whenever you scroll away from the latest message
+- Interface available in English and Bahasa Indonesia (Indonesian by default in the app)
+- Light and dark themes
+- GPU statistics: the GPU in use with utilization, VRAM, temperature, and power, plus a chart of the last 2 minutes
+- Inspect the raw Ollama response (JSON) for every answer
 
-## Persiapan
+## Requirements
 
-1. Install [Node.js](https://nodejs.org) versi LTS terbaru.
-2. Install [Ollama](https://ollama.com), lalu jalankan dan unduh model:
+1. Install the latest LTS release of [Node.js](https://nodejs.org).
+2. Install [Ollama](https://ollama.com), then run it and download a model:
 
    ```bash
    ollama serve
    ollama pull qwen3:1.7b
    ```
 
-   Model lain bisa dipakai asalkan sudah diunduh, misalnya `ollama pull llama3.2`.
+   Any other downloaded model works too, for example `ollama pull llama3.2`.
 
-## Menjalankan
+## Run
 
 ```bash
 npm install
 npm start
 ```
 
-## Build installer (Windows)
+## Build the installer (Windows)
 
 ```bash
 npm run dist
 ```
 
-Hasil installer (NSIS) ada di folder `dist/`.
+The NSIS installer is written to the `dist/` folder.
 
-## Struktur project
+## Project structure
 
 ```
 anantaai-chat/
-├── package.json              # Konfigurasi app dan build (electron-builder)
+├── package.json              # App and build configuration (electron-builder)
 ├── build/
-│   ├── icon.ico              # Icon aplikasi untuk installer Windows
-│   └── icon.png              # Icon aplikasi ukuran besar (1024px)
+│   ├── icon.ico              # App icon for the Windows installer
+│   └── icon.png              # Large app icon (1024px)
 └── src/
-    ├── main/                 # Proses utama Electron (Node.js, CommonJS)
-    │   ├── index.js          # Entry point dan lifecycle aplikasi
-    │   ├── config.js         # Konstanta: nama app, path, alamat Ollama
-    │   ├── window.js         # Pembuatan BrowserWindow dan keamanan navigasi
-    │   ├── protocol.js       # Scheme app:// untuk memuat file renderer
+    ├── main/                 # Electron main process (Node.js, CommonJS)
+    │   ├── index.js          # Entry point and app lifecycle
+    │   ├── config.js         # Constants: app name, paths, Ollama address
+    │   ├── window.js         # BrowserWindow creation and navigation security
+    │   ├── protocol.js       # app:// scheme that serves renderer files
     │   ├── ipc/
-    │   │   ├── ollama.js     # Handler IPC chat ke Ollama (streaming)
-    │   │   └── gpu.js        # Handler IPC statistik GPU
+    │   │   ├── ollama.js     # IPC handlers for Ollama chat (streaming)
+    │   │   └── gpu.js        # IPC handler for GPU statistics
     │   └── services/
-    │       ├── ollama.js     # Client HTTP ke Ollama (/api/tags, /api/chat)
-    │       └── gpu.js        # Baca statistik GPU (nvidia-smi / WMI Windows)
+    │       ├── ollama.js     # HTTP client for Ollama (/api/tags, /api/chat)
+    │       └── gpu.js        # GPU stats reader (nvidia-smi / Windows WMI)
     ├── preload/
-    │   └── index.js          # Bridge aman: window.anantaai.ollama & window.anantaai.gpu
-    └── renderer/             # UI — HTML, CSS, JavaScript modules (tanpa build step)
+    │   └── index.js          # Safe bridge: window.anantaai.ollama & window.anantaai.gpu
+    └── renderer/             # UI — plain HTML, CSS, JavaScript modules (no build step)
         ├── index.html
         ├── assets/
-        │   └── logo.png      # Logo aplikasi
-        ├── styles/           # CSS per bagian, variabel tema di tokens.css
+        │   └── logo.png      # App logo
+        ├── styles/           # CSS per area, theme variables in tokens.css
         │   ├── tokens.css  base.css  layout.css  sidebar.css
         │   ├── chat.css    composer.css  modal.css  responsive.css
         └── scripts/
-            ├── main.js       # Entry point renderer
-            ├── config.js     # Pengaturan UI: model default, bahasa, interval
-            ├── icons.js      # Kumpulan ikon SVG
-            ├── i18n/         # Sistem bahasa dan kamus id.js + en.js
-            ├── chat/         # Logika percakapan (kirim, buka, hapus, stop)
-            ├── state/        # State aplikasi (percakapan dan GPU)
-            ├── services/     # Akses storage lokal dan bridge ke main process
-            ├── lib/          # Utilitas (render markdown, escape HTML)
-            └── ui/           # Komponen tampilan (sidebar, topbar, popup, dll.)
+            ├── main.js       # Renderer entry point
+            ├── config.js     # UI settings: default model, language, intervals
+            ├── icons.js      # SVG icon collection
+            ├── i18n/         # Language system and id.js + en.js dictionaries
+            ├── chat/         # Conversation logic (send, open, delete, stop)
+            ├── state/        # App state (conversations and GPU)
+            ├── services/     # Local storage access and bridge to the main process
+            ├── lib/          # Utilities (markdown rendering, HTML escaping, syntax highlighting)
+            └── ui/           # View components (sidebar, topbar, popups, etc.)
 ```
 
-## Konfigurasi
+## Configuration
 
-| Kebutuhan | Lokasi |
+| Setting | Location |
 | --- | --- |
-| Alamat server Ollama | `src/main/config.js` → `OLLAMA_BASE_URL` (default `http://localhost:11434`) |
-| Model default | `src/renderer/scripts/config.js` → `DEFAULT_MODEL` (default `qwen3:1.7b`) |
-| Bahasa default | `src/renderer/scripts/config.js` → `DEFAULT_LOCALE` (default `id`) |
-| Parameter chat (temperature, context) | `src/renderer/scripts/config.js` → `CHAT_OPTIONS` |
-| Teks antarmuka | `src/renderer/scripts/i18n/locales/id.js` dan `en.js` |
+| Ollama server address | `src/main/config.js` → `OLLAMA_BASE_URL` (default `http://localhost:11434`) |
+| Default model | `src/renderer/scripts/config.js` → `DEFAULT_MODEL` (default `qwen3:1.7b`) |
+| Default language | `src/renderer/scripts/config.js` → `DEFAULT_LOCALE` (default `id`) |
+| Chat parameters (temperature, context) | `src/renderer/scripts/config.js` → `CHAT_OPTIONS` |
+| Interface texts | `src/renderer/scripts/i18n/locales/id.js` and `en.js` |
 
-Pilihan bahasa, tema, dan riwayat percakapan disimpan di `localStorage` (origin `app://renderer`), jadi tetap ada saat aplikasi dibuka lagi.
+Language choice, theme, and conversation history are kept in `localStorage` (origin `app://renderer`), so they persist across launches.
 
-## Statistik GPU
+## GPU statistics
 
-Nama GPU ditampilkan di topbar. Klik untuk membuka popup statistik.
+The GPU in use is shown in the topbar. Click it to open the statistics popup.
 
-- GPU NVIDIA dibaca lewat `nvidia-smi` (biasanya ikut terpasang bersama driver).
-- GPU lain (AMD/Intel) di Windows dibaca lewat counter WMI. Suhu dan daya tidak tersedia di jalur ini, dan total VRAM bisa tidak akurat untuk GPU di atas 4 GB.
-- Nilai yang tidak tersedia ditampilkan sebagai `N/A`.
+- NVIDIA GPUs are read through `nvidia-smi` (usually installed together with the driver).
+- Other GPUs (AMD/Intel) on Windows are read through WMI performance counters. Temperature and power are unavailable on this path, and total VRAM may be inaccurate for GPUs above 4 GB.
+- Unavailable values are shown as `N/A`.
 
-## Keamanan
+## Security
 
-- `contextIsolation` aktif, `nodeIntegration` mati, `sandbox` aktif.
-- Renderer tidak mengakses jaringan, file, atau Node.js secara langsung; semua lewat preload bridge.
-- Semua request ke Ollama dilakukan main process.
-- Content Security Policy dibatasi ke `self`, dan tautan eksternal dibuka di browser bawaan.
+- `contextIsolation` on, `nodeIntegration` off, `sandbox` on.
+- The renderer never touches the network, the filesystem, or Node.js directly; everything goes through the preload bridge.
+- All Ollama requests are made by the main process.
+- The Content Security Policy is restricted to `self`, and external links open in your default browser.
 
 ## Troubleshooting
 
-- **Status "Tidak terhubung" / jawaban gagal:** pastikan Ollama berjalan dengan `ollama serve`, lalu cek model sudah terunduh dengan `ollama pull qwen3:1.7b`.
-- **Model pilihan kosong:** tunggu beberapa detik, daftar model diperbarui otomatis. Pastikan model memang sudah diunduh.
-- **GPU tidak terdeteksi:** untuk NVIDIA, pastikan `nvidia-smi` bisa dijalankan dari terminal.
+- **"Not connected" status / failed answers:** make sure Ollama is running with `ollama serve`, then check the model is downloaded with `ollama pull qwen3:1.7b`.
+- **Empty model list:** wait a few seconds — the model list refreshes automatically. Make sure the model has actually been downloaded.
+- **GPU not detected:** for NVIDIA, check that `nvidia-smi` runs from a terminal.
